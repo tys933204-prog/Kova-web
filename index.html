@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0f12" />
+    <title>Kova — Shopping Platform App</title>
+    <meta
+      name="description"
+      content="Kova is a shopping platform app that helps people discover products across stores, compare options, and build a universal cart experience."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Kova — Shopping Platform App" />
+    <meta
+      property="og:description"
+      content="Discover products, compare options, and shop smarter with Kova."
+    />
+    <meta property="og:type" content="website" />
+
+    <style>
+      :root{
+        --bg:#0b0f12;
+        --panel:#0f151a;
+        --text:#e9f1f7;
+        --muted:#a9b6c2;
+        --accent:#7CFC90;
+        --border:rgba(255,255,255,.10);
+        --shadow: 0 14px 40px rgba(0,0,0,.55);
+        --radius:16px;
+        --max:1040px;
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{
+        margin:0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+        background: radial-gradient(1200px 700px at 20% 0%, rgba(124,252,144,.10), transparent 60%),
+                    radial-gradient(900px 600px at 90% 20%, rgba(124,252,144,.08), transparent 55%),
+                    var(--bg);
+        color:var(--text);
+        line-height:1.5;
+      }
+      a{color:inherit}
+      .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 60px}
+      header{
+        display:flex; align-items:center; justify-content:space-between; gap:14px;
+        padding:10px 0 22px;
+      }
+      .brand{
+        display:flex; align-items:center; gap:12px;
+        text-decoration:none;
+      }
+      .mark{
+        width:38px;height:38px;border-radius:12px;
+        background: linear-gradient(135deg, rgba(124,252,144,.95), rgba(124,252,144,.15));
+        box-shadow: 0 10px 30px rgba(124,252,144,.15);
+        border:1px solid rgba(124,252,144,.25);
+      }
+      .brand b{letter-spacing:.2px;font-size:16px}
+      .pill{
+        display:inline-flex; align-items:center; gap:8px;
+        padding:9px 12px;
+        border-radius:999px;
+        border:1px solid var(--border);
+        background:rgba(255,255,255,.03);
+        color:var(--muted);
+        font-size:13px;
+        text-decoration:none;
+      }
+      .pill strong{color:var(--accent); font-weight:700}
+      .hero{
+        display:grid;
+        grid-template-columns: 1.3fr .9fr;
+        gap:18px;
+        align-items:stretch;
+        margin-top:6px;
+      }
+      .card{
+        background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+        border:1px solid var(--border);
+        border-radius:var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .hero .left{padding:26px 22px}
+      h1{
+        margin:0 0 10px;
+        font-size:42px;
+        line-height:1.08;
+        letter-spacing:-.6px;
+      }
+      .sub{
+        color:var(--muted);
+        font-size:16px;
+        max-width:56ch;
+        margin:0 0 18px;
+      }
+      .ctaRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center;
+        padding:11px 14px;
+        border-radius:12px;
+        border:1px solid var(--border);
+        background:rgba(255,255,255,.04);
+        text-decoration:none;
+        font-weight:650;
+        font-size:14px;
+      }
+      .btnPrimary{
+        border-color: rgba(124,252,144,.35);
+        background: linear-gradient(135deg, rgba(124,252,144,.18), rgba(124,252,144,.06));
+      }
+      .btnPrimary span{color:var(--accent)}
+      .hero .right{
+        padding:18px;
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+      }
+      .mini{
+        padding:14px;
+        border-radius:14px;
+        border:1px solid var(--border);
+        background:rgba(0,0,0,.20);
+      }
+      .mini h3{margin:0 0 6px; font-size:14px; color:var(--text)}
+      .mini p{margin:0; color:var(--muted); font-size:13px}
+      .tag{
+        display:inline-flex;
+        padding:6px 10px;
+        border:1px solid rgba(124,252,144,.25);
+        background:rgba(124,252,144,.08);
+        color:var(--accent);
+        border-radius:999px;
+        font-size:12px;
+        font-weight:650;
+      }
+      .grid{
+        display:grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap:12px;
+        margin-top:18px;
+      }
+      .feat{padding:16px}
+      .feat h3{margin:0 0 6px; font-size:15px}
+      .feat p{margin:0; color:var(--muted); font-size:13px}
+      section{
+        margin-top:22px;
+        padding:18px;
+      }
+      section h2{margin:0 0 10px; font-size:18px}
+      section p, section li{color:var(--muted); font-size:14px}
+      ul{margin:10px 0 0 18px}
+      .split{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap:12px;
+        margin-top:14px;
+      }
+      footer{
+        margin-top:22px;
+        color:rgba(233,241,247,.55);
+        font-size:12px;
+        display:flex;
+        flex-wrap:wrap;
+        gap:10px;
+        align-items:center;
+        justify-content:space-between;
+      }
+      code{
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size:12px;
+        color:rgba(233,241,247,.75);
+      }
+      .divider{height:1px;background:var(--border); margin:14px 0}
+      @media (max-width: 900px){
+        .hero{grid-template-columns:1fr}
+        h1{font-size:36px}
+        .grid{grid-template-columns:1fr}
+        .split{grid-template-columns:1fr}
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <b>Kova</b><br />
+            <span style="color:var(--muted);font-size:12px">Shopping Platform App</span>
+          </div>
+        </a>
+
+        <a class="pill" href="#contact" title="Contact Kova">
+          <strong>Contact</strong> <span>→</span>
+        </a>
+      </header>
+
+      <div class="hero">
+        <div class="card left">
+          <div class="tag">In development</div>
+          <h1>Shop smarter with Kova.</h1>
+          <p class="sub">
+            Kova is a shopping platform app that helps people discover products across stores,
+            compare options, and organize items in one place — with a simple, guided experience.
+          </p>
+
+          <div class="ctaRow">
+            <a class="btn btnPrimary" href="#about"><span>What is Kova?</span></a>
+            <a class="btn" href="#privacy">Privacy</a>
+            <a class="btn" href="#terms">Terms</a>
+          </div>
+
+          <div class="grid">
+            <div class="card feat">
+              <h3>Discovery</h3>
+              <p>Find products by category, keywords, and filters.</p>
+            </div>
+            <div class="card feat">
+              <h3>Compare</h3>
+              <p>Evaluate options quickly to choose what fits your needs.</p>
+            </div>
+            <div class="card feat">
+              <h3>Organize</h3>
+              <p>Save items and keep your shopping decisions in one place.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card right">
+          <div class="mini">
+            <h3>Who it’s for</h3>
+            <p>Anyone who wants a cleaner, faster way to browse products and decide what to buy.</p>
+          </div>
+          <div class="mini">
+            <h3>Status</h3>
+            <p>
+              Kova is currently under active development. This page exists as an official overview and contact
+              point for partners and platforms.
+            </p>
+          </div>
+          <div class="mini">
+            <h3>Platform note</h3>
+            <p>
+              Kova is an independent product and is not affiliated with eBay, Inc.
+            </p>
+          </div>
+          <div class="mini">
+            <h3>Partner inquiries</h3>
+            <p>
+              Use the contact section below to reach the owner/developer.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section id="about" class="card">
+        <h2>About Kova</h2>
+        <p>
+          Kova is a shopping platform app designed to make online shopping simpler:
+          discover items, compare options, and keep everything organized in one place.
+        </p>
+        <p>
+          Some features may include product recommendations, saved items, and a streamlined path to checkout
+          (depending on store availability and user choice).
+        </p>
+      </section>
+
+      <section id="contact" class="card">
+        <h2>Contact</h2>
+        <p>
+          For approvals, partnership questions, or verification requests:
+        </p>
+        <ul>
+          <li>Email: <a href="mailto:Tymsmith05@proton.me">Tymsmith05@proton.me</a></li>
+          <li>Business name: Kova</li>
+        </ul>
+      </section>
+
+      <section id="privacy" class="card">
+        <h2>Privacy Policy (Summary)</h2>
+        <p>
+          Kova respects user privacy. When the app is live, it may collect limited data needed to operate features
+          (for example: account info, basic usage analytics, and saved items) and will not sell personal data.
+        </p>
+        <p>
+          If Kova links users to third-party sites (such as retailer checkout pages), those sites have their own
+          privacy practices.
+        </p>
+        <p style="margin-bottom:0">
+          Questions about privacy: <a href="mailto:Tymsmith05@proton.me">Tymsmith05@proton.me</a>
+        </p>
+      </section>
+
+      <section id="terms" class="card">
+        <h2>Terms (Summary)</h2>
+        <p>
+          Kova provides a shopping assistance experience. Product availability, pricing, shipping, returns, and final
+          transactions are controlled by the third-party stores where purchases occur.
+        </p>
+        <p>
+          Kova is provided “as is” while in development, and features may change over time.
+        </p>
+        <p style="margin-bottom:0">
+          For support: <a href="mailto:Tymsmith05@proton.me">Tymsmith05@proton.me</a>
+        </p>
+      </section>
+
+      <footer>
+        <div>© <span id="y"></span> Kova. All rights reserved.</div>
+        <div style="opacity:.85">This site is a public overview page for platform verification and partners.</div>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
